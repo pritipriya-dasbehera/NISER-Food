@@ -289,6 +289,9 @@
                 <label for="filterLocation">Location:</label>
                 <select id="filterLocation" onchange="applyFilters()">
                     <option value="all">All Locations</option>
+                    <option value="Mess">Mess</option>
+                    <option value="Canteen (Mahanadi)">Canteen (Mahanadi)</option>
+                    <option value="Canteen (Rushikulya)">Canteen (Rushikulya)</option>
                 </select>
             </div>
             <div class="filter-group">
@@ -362,9 +365,9 @@
                             .map(row => ({
                                 timestamp: row['Timestamp'] || '',
                                 location: row['Feedback on'] || '',
+                                meal: row['Meal-extract'] || '',
                                 rating: parseInt(row['Rate Food']) || 0,
                                 date: row['Date-extract'] || '',
-                                time: row['Time-extract'] || '',
                                 feedback: row['Feedback'] || ''
                             }));
 
@@ -452,7 +455,7 @@
             }
 
             if (mealFilter !== 'all') {
-                filtered = filtered.filter(f => f.time === mealFilter);
+                filtered = filtered.filter(f => f.meal === mealFilter);
             }
 
             if (ratingFilter !== 'all') {
